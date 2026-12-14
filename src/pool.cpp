@@ -1,4 +1,5 @@
 #include "ieum/dure/pool.hpp"
+#include "cpus_internal.hpp"
 #include <condition_variable>
 #include <cstdio>
 #include <deque>
@@ -55,7 +56,7 @@ struct Pool::Workers {
 };
 
 Pool::Pool(std::size_t threads) : workers_(std::make_shared<Workers>()) {
-    if (threads == 0) threads = std::max(1u, std::thread::hardware_concurrency());
+    if (threads == 0) threads = detail::usable_cpus();
     for (std::size_t i = 0; i < threads; ++i) workers_->threads.emplace_back(work, workers_->queue); // ~Workers joins them if one fails to start
 }
 

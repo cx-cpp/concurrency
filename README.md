@@ -35,7 +35,7 @@ target_link_libraries(app PRIVATE ieum::dure)
 
 | 이름 | 설명 |
 |---|---|
-| `Pool(threads)` | 스레드 풀을 생성합니다. 0이거나 생략하면 하드웨어 스레드 수를 사용합니다. |
+| `Pool(threads)` | 스레드 풀을 생성합니다. 0이거나 생략하면 이 프로세스가 쓸 수 있는 CPU 수(affinity와 cgroup 제한 반영)를 사용합니다. |
 | `submit(작업)` | 작업을 등록하고 결과를 받을 `std::future`를 반환합니다. |
 | `post(작업)` | 결과가 필요 없는 작업을 등록합니다. |
 | `size()` | 작업 스레드 수를 반환합니다. |
