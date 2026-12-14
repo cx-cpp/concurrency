@@ -1,9 +1,11 @@
 #include <ieum/dure.hpp>
+#include "../src/cpus_internal.hpp"
 
 #include <atomic>
 #include <chrono>
 #include <cstdio>
 #include <cstdlib>
+#include <filesystem>
 #include <stdexcept>
 #include <string>
 #include <thread>
@@ -13,7 +15,41 @@
 
 namespace dure = ieum::dure;
 
+// The quota files are read from a folder that stands for /sys/fs/cgroup.
+void test_quota() {
+    namespace fs = std::filesystem;
+    using dure::detail::quota_cpus;
+    const fs::path root = fs::temp_directory_path() / ("dure-cgroup-" + std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));
+    fs::create_directories(root / "a" / "b");
+    const auto put = [&](const fs::path &folder, const char *text) { std::ofstream(root / folder / "cpu.max") << text; };
+    CHECK(quota_cpus(root.string(), "/a/b") == 0); // no files
+    put("a/b", "max 100000\n");
+    CHECK(quota_cpus(root.string(), "/a/b") == 0);
+    put("a/b", "250000 100000\n");
+    CHECK(quota_cpus(root.string(), "/a/b") == 3); // two and a half processors
+    put("a", "50000 100000\n");
+    CHECK(quota_cpus(root.string(), "/a/b") == 1); // the group above allows less
+    put("", "800000 100000\n");
+    CHECK(quota_cpus(root.string(), "") == 8 && quota_cpus(root.string(), "/") == 8); // what a container sees
+    fs::remove_all(root);
+}
+
+void test_affinity() {
+#ifdef __linux__
+    cpu_set_t all, one;
+    CHECK(::sched_getaffinity(0, sizeof all, &all) == 0);
+    CPU_ZERO(&one);
+    for (int i = 0; i < CPU_SETSIZE; ++i)
+        if (CPU_ISSET(i, &all)) { CPU_SET(i, &one); break; }
+    CHECK(::sched_setaffinity(0, sizeof one, &one) == 0);
+    CHECK(dure::Pool().size() == 1);
+    CHECK(::sched_setaffinity(0, sizeof all, &all) == 0);
+#endif
+}
+
 int main() {
+    test_quota();
+    test_affinity();
     CHECK(dure::Pool().size() >= 1);
     {
         const dure::Pool pool(3);

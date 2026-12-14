@@ -12,7 +12,7 @@ namespace ieum::dure {
 // When the last copy goes away, queued jobs are finished first.
 class Pool {
 public:
-    explicit Pool(std::size_t threads = 0); // 0 means one per hardware thread
+    explicit Pool(std::size_t threads = 0); // 0 means one per processor the process may use (affinity and cgroup limit)
 
     void post(std::function<void()> job) const; // runs the job on a worker; an exception it throws is printed and dropped
 
