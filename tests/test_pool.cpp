@@ -1,4 +1,4 @@
-#include <ieum/dure.hpp>
+#include <ieum/concurrency.hpp>
 #include "../src/cpus_internal.hpp"
 
 #include <atomic>
@@ -13,13 +13,13 @@
 
 #define CHECK(condition) do { if (!(condition)) { std::fprintf(stderr, "%s:%d: check failed: %s\n", __FILE__, __LINE__, #condition); std::exit(1); } } while (0)
 
-namespace dure = ieum::dure;
+namespace concurrency = ieum::concurrency;
 
 // The quota files are read from a folder that stands for /sys/fs/cgroup.
 void test_quota() {
     namespace fs = std::filesystem;
-    using dure::detail::quota_cpus;
-    const fs::path root = fs::temp_directory_path() / ("dure-cgroup-" + std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));
+    using concurrency::detail::quota_cpus;
+    const fs::path root = fs::temp_directory_path() / ("concurrency-cgroup-" + std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));
     fs::create_directories(root / "a" / "b");
     const auto put = [&](const fs::path &folder, const char *text) { std::ofstream(root / folder / "cpu.max") << text; };
     CHECK(quota_cpus(root.string(), "/a/b") == 0); // no files
@@ -42,7 +42,7 @@ void test_affinity() {
     for (int i = 0; i < CPU_SETSIZE; ++i)
         if (CPU_ISSET(i, &all)) { CPU_SET(i, &one); break; }
     CHECK(::sched_setaffinity(0, sizeof one, &one) == 0);
-    CHECK(dure::Pool().size() == 1);
+    CHECK(concurrency::Pool().size() == 1);
     CHECK(::sched_setaffinity(0, sizeof all, &all) == 0);
 #endif
 }
@@ -50,9 +50,9 @@ void test_affinity() {
 int main() {
     test_quota();
     test_affinity();
-    CHECK(dure::Pool().size() >= 1);
+    CHECK(concurrency::Pool().size() >= 1);
     {
-        const dure::Pool pool(3);
+        const concurrency::Pool pool(3);
         CHECK(pool.size() == 3);
         std::vector<std::future<int>> results;
         for (int i = 0; i < 1000; ++i) results.push_back(pool.submit([i] { return i * 2; }));
@@ -66,7 +66,7 @@ int main() {
     }
     std::atomic<int> done{0};
     {
-        const dure::Pool pool(2);
+        const concurrency::Pool pool(2);
         for (int i = 0; i < 100; ++i) pool.post([&done, pool] { // a job may hold the pool and post more
             pool.post([&done] { ++done; });
             ++done;
@@ -74,5 +74,5 @@ int main() {
     }
     for (int i = 0; i < 500 && done != 200; ++i) std::this_thread::sleep_for(std::chrono::milliseconds(10)); // the last copy may live in a job
     CHECK(done == 200);
-    std::puts("all dure tests passed");
+    std::puts("all concurrency tests passed");
 }

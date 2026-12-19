@@ -1,21 +1,21 @@
-# dure
+# concurrency
 
 ## 개요
 
-dure는 C++20 표준을 기반으로 개발한 동시성 라이브러리이며, [IEUM](../../README.ko.md)에 속합니다. 고정 크기 스레드 풀을 지원합니다. 스레드 풀은 미리 만든 스레드들이 대기열의 작업을 가져와 실행하는 구조입니다. 이름은 마을의 공동 노동 조직인 "두레"에서 왔습니다.
+concurrency는 C++20 표준을 기반으로 개발한 동시성 라이브러리이며, [IEUM](../../README.ko.md)에 속합니다. 고정 크기 스레드 풀을 지원합니다. 스레드 풀은 미리 만든 스레드들이 대기열의 작업을 가져와 실행하는 구조입니다.
 
 현재 개발 초기 단계이며 API가 변경될 수 있습니다.
 
 ## 사용 예
 
 ```cpp
-#include <ieum/dure.hpp>
+#include <ieum/concurrency.hpp>
 #include <cstdio>
 
-namespace dure = ieum::dure;
+namespace concurrency = ieum::concurrency;
 
 int main() {
-    dure::Pool pool(4);
+    concurrency::Pool pool(4);
     auto result = pool.submit([] { return 6 * 7; });
     pool.post([] { std::puts("no result needed"); });
     std::printf("%d\n", result.get());
@@ -25,11 +25,11 @@ int main() {
 ## CMake
 
 ```cmake
-find_package(ieum REQUIRED COMPONENTS dure)
-target_link_libraries(app PRIVATE ieum::dure)
+find_package(ieum REQUIRED COMPONENTS concurrency)
+target_link_libraries(app PRIVATE ieum::concurrency)
 ```
 
-헤더는 `<ieum/dure.hpp>`입니다.
+헤더는 `<ieum/concurrency.hpp>`입니다.
 
 ## API
 
@@ -40,7 +40,7 @@ target_link_libraries(app PRIVATE ieum::dure)
 | `post(작업)` | 결과가 필요 없는 작업을 등록합니다. |
 | `size()` | 작업 스레드 수를 반환합니다. |
 
-itda 코루틴에서 작업 결과를 기다리는 기능은 itda의 [`itda::offload`](../itda/docs/usage/04-http-server.md#블로킹-작업-넘기기-itdaoffload)가 지원합니다.
+net 코루틴에서 작업 결과를 기다리는 기능은 net의 [`net::offload`](../net/docs/usage/04-http-server.md#블로킹-작업-넘기기-netoffload)가 지원합니다.
 
 ## 동작
 

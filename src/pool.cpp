@@ -1,4 +1,4 @@
-#include "ieum/dure/pool.hpp"
+#include "ieum/concurrency/pool.hpp"
 #include "cpus_internal.hpp"
 #include <condition_variable>
 #include <cstdio>
@@ -8,7 +8,7 @@
 #include <thread>
 #include <vector>
 
-namespace ieum::dure {
+namespace ieum::concurrency {
 
 namespace {
 
@@ -29,8 +29,8 @@ void work(std::shared_ptr<Queue> queue) {
         queue->jobs.pop_front();
         lock.unlock();
         try { job(); }
-        catch (const std::exception &e) { std::fprintf(stderr, "dure: job failed: %s\n", e.what()); }
-        catch (...) { std::fprintf(stderr, "dure: job failed with unknown exception\n"); }
+        catch (const std::exception &e) { std::fprintf(stderr, "concurrency: job failed: %s\n", e.what()); }
+        catch (...) { std::fprintf(stderr, "concurrency: job failed with unknown exception\n"); }
         job = nullptr; // captures are destroyed outside the lock, they may post or drop a Pool
         lock.lock();
     }
@@ -61,7 +61,7 @@ Pool::Pool(std::size_t threads) : workers_(std::make_shared<Workers>()) {
 }
 
 void Pool::post(std::function<void()> job) const {
-    if (!job) throw std::invalid_argument("dure: empty job");
+    if (!job) throw std::invalid_argument("concurrency: empty job");
     {
         const std::lock_guard lock(workers_->queue->mutex);
         workers_->queue->jobs.push_back(std::move(job));
@@ -71,4 +71,4 @@ void Pool::post(std::function<void()> job) const {
 
 std::size_t Pool::size() const noexcept { return workers_->threads.size(); }
 
-} // namespace ieum::dure
+} // namespace ieum::concurrency
