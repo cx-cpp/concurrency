@@ -6,7 +6,7 @@
 #include <type_traits>
 #include <utility>
 
-namespace ieum::concurrency {
+namespace cx::concurrency {
 
 // A fixed set of worker threads with one FIFO queue. Copies share the same workers, so pass it by value.
 // When the last copy goes away, queued jobs are finished first.
@@ -32,4 +32,4 @@ private:
     std::shared_ptr<Workers> workers_;
 };
 
-} // namespace ieum::concurrency
+} // namespace cx::concurrency

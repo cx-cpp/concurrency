@@ -1,4 +1,4 @@
-#include <ieum/concurrency.hpp>
+#include <cx/concurrency.hpp>
 #include "../src/cpus_internal.hpp"
 
 #include <atomic>
@@ -13,7 +13,7 @@
 
 #define CHECK(condition) do { if (!(condition)) { std::fprintf(stderr, "%s:%d: check failed: %s\n", __FILE__, __LINE__, #condition); std::exit(1); } } while (0)
 
-namespace concurrency = ieum::concurrency;
+namespace concurrency = cx::concurrency;
 
 // The quota files are read from a folder that stands for /sys/fs/cgroup.
 void test_quota() {

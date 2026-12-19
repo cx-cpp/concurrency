@@ -2,17 +2,17 @@
 
 ## 개요
 
-concurrency는 C++20 표준을 기반으로 개발한 동시성 라이브러리이며, [IEUM](../../README.ko.md)에 속합니다. 고정 크기 스레드 풀을 지원합니다. 스레드 풀은 미리 만든 스레드들이 대기열의 작업을 가져와 실행하는 구조입니다.
+concurrency는 C++20 표준을 기반으로 개발한 동시성 라이브러리이며, [CX](../../README.ko.md)에 속합니다. 고정 크기 스레드 풀을 지원합니다. 스레드 풀은 미리 만든 스레드들이 대기열의 작업을 가져와 실행하는 구조입니다.
 
 현재 개발 초기 단계이며 API가 변경될 수 있습니다.
 
 ## 사용 예
 
 ```cpp
-#include <ieum/concurrency.hpp>
+#include <cx/concurrency.hpp>
 #include <cstdio>
 
-namespace concurrency = ieum::concurrency;
+namespace concurrency = cx::concurrency;
 
 int main() {
     concurrency::Pool pool(4);
@@ -25,11 +25,11 @@ int main() {
 ## CMake
 
 ```cmake
-find_package(ieum REQUIRED COMPONENTS concurrency)
-target_link_libraries(app PRIVATE ieum::concurrency)
+find_package(cx REQUIRED COMPONENTS concurrency)
+target_link_libraries(app PRIVATE cx::concurrency)
 ```
 
-헤더는 `<ieum/concurrency.hpp>`입니다.
+헤더는 `<cx/concurrency.hpp>`입니다.
 
 ## API
 

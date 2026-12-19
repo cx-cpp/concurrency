@@ -1,4 +1,4 @@
-#include "ieum/concurrency/pool.hpp"
+#include "cx/concurrency/pool.hpp"
 #include "cpus_internal.hpp"
 #include <condition_variable>
 #include <cstdio>
@@ -8,7 +8,7 @@
 #include <thread>
 #include <vector>
 
-namespace ieum::concurrency {
+namespace cx::concurrency {
 
 namespace {
 
@@ -71,4 +71,4 @@ void Pool::post(std::function<void()> job) const {
 
 std::size_t Pool::size() const noexcept { return workers_->threads.size(); }
 
-} // namespace ieum::concurrency
+} // namespace cx::concurrency

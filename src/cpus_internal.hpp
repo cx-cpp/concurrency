@@ -9,7 +9,7 @@
 #include <sched.h>
 #endif
 
-namespace ieum::concurrency::detail {
+namespace cx::concurrency::detail {
 
 // The smallest CPU quota (cpu.max of cgroup v2) of the group and those above it, in whole processors rounded up; 0 if none.
 inline std::size_t quota_cpus(const std::string &root, std::string group) {
@@ -40,4 +40,4 @@ inline std::size_t usable_cpus() {
     return std::max<std::size_t>(1, cpus);
 }
 
-} // namespace ieum::concurrency::detail
+} // namespace cx::concurrency::detail
