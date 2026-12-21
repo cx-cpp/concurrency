@@ -2,7 +2,7 @@
 
 ## 개요
 
-concurrency는 C++20 표준을 기반으로 개발한 동시성 라이브러리이며, [CX](../../README.ko.md)에 속합니다. 고정 크기 스레드 풀을 지원합니다. 스레드 풀은 미리 만든 스레드들이 대기열의 작업을 가져와 실행하는 구조입니다.
+concurrency는 C++20 표준을 기반으로 개발한 동시성 라이브러리이며, [CX](https://github.com/cx-cpp/cx/blob/main/README.ko.md)에 속합니다. 고정 크기 스레드 풀을 지원합니다. 스레드 풀은 미리 만든 스레드들이 대기열의 작업을 가져와 실행하는 구조입니다.
 
 현재 개발 초기 단계이며 API가 변경될 수 있습니다.
 
@@ -40,7 +40,7 @@ target_link_libraries(app PRIVATE cx::concurrency)
 | `post(작업)` | 결과가 필요 없는 작업을 등록합니다. |
 | `size()` | 작업 스레드 수를 반환합니다. |
 
-net 코루틴에서 작업 결과를 기다리는 기능은 net의 [`net::offload`](../net/docs/usage/04-http-server.md#블로킹-작업-넘기기-netoffload)가 지원합니다.
+net 코루틴에서 작업 결과를 기다리는 기능은 net의 [`net::offload`](https://github.com/cx-cpp/net/blob/main/docs/usage/04-http-server.md#블로킹-작업-넘기기-netoffload)가 지원합니다.
 
 ## 동작
 
@@ -60,4 +60,4 @@ net 코루틴에서 작업 결과를 기다리는 기능은 net의 [`net::offloa
 
 ## 라이선스
 
-[MIT](../../LICENSE)
+[MIT](LICENSE)

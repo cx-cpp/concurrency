@@ -1,0 +1,5 @@
+build*/
+.cache/
+
+# internal notes, kept locally only
+docs/README.md
